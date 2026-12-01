@@ -28,6 +28,7 @@
     <PackageIcon>leaf.png</PackageIcon>
     <RepositoryUrl>https://github.com/NewLifeX/NewLife.Presto</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>基于 NewLife.Presto 的 Entity Framework 6 提供程序，支持 net45/net461；面向 Presto/Trino 只读查询，写入、事务与迁移统一拒绝；支持投影、过滤、排序、分页、去重、连接、分组与联合</PackageReleaseNotes>
     <PackageTags>NewLife;Presto;PrestoDB;Trino;EntityFramework;EF6;ADO.NET;database;driver;MIT;$(AssemblyName)</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
