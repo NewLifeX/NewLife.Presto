@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
+    <SignAssembly>True</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\Doc\newlife.snk</AssemblyOriginatorKeyFile>
     <!-- PublishAot 必须写在应用工程文件内，不用命令行全局属性（避免波及依赖项目的多目标构建） -->
     <PublishAot>true</PublishAot>
     <InvariantGlobalization>false</InvariantGlobalization>
@@ -14,5 +16,4 @@
   <ItemGroup>
     <ProjectReference Include="..\NewLife.Presto\NewLife.Presto.csproj" />
   </ItemGroup>
-
 </Project>
