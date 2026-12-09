@@ -47,7 +47,8 @@ jobs:
         echo "裁剪/AOT 告警检查通过：0 条"
 
   # NativeAOT 冒烟矩阵：NativeAOT 官方不支持跨 OS 编译，每个 RID 用原生 runner 发布与运行。
-  # 当前驱动力离线组件（连接串/协议头/类型映射/多语言/JSON），全部平台跑 --no-db 纯内存场景。
+  # 当前驱动力离线组件（连接串/协议头/类型映射/多语言/JSON）与假 HTTP 处理器驱动的读取链路（S10/S11），
+  # 全部平台跑 --no-db 纯内存场景，无需真实数据库。
   # 必选平台（阻断）：win-x64 / linux-x64 / linux-arm64。
   native-smoke:
     name: NativeAOT 冒烟（${{ matrix.rid }}）

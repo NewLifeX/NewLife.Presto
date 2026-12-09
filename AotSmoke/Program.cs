@@ -11,8 +11,9 @@ namespace AotSmoke;
 
 /// <summary>NewLife.Presto NativeAOT 冒烟探针。逐场景 PASS/FAIL，非零退出码即失败</summary>
 /// <remarks>
-/// 默认覆盖不依赖数据库的离线路径：程序集加载、连接字符串、协议头、类型映射、多语言、JSON 解析、异常与参数绑定。
-/// 附加 --no-db 与默认行为一致；附加 <c>--connstr</c> 时额外执行真库场景（S9），验证 AOT 下的 HTTP 与结果解析链路。
+/// 默认覆盖不依赖数据库的离线路径：程序集加载、连接字符串、协议头、类型映射、多语言、JSON 解析、异常与参数绑定，
+/// 以及经假 HTTP 处理器驱动的结果读取链路（S10/S11）；全部场景无需连接真实数据库。
+/// 附加 --no-db 与默认行为一致；附加 <c>--connstr</c> 时额外执行真库场景（S9），验证对接真实服务端的 HTTP 与结果解析。
 /// </remarks>
 static class Program
 {
