@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Net;
 using System.Threading;
@@ -320,8 +321,11 @@ public sealed class PrestoDataReader : DbDataReader
 
         if (value == DBNull.Value) throw new InvalidCastException(Localization.Translate("The value is NULL."));
 
-        return (T)Convert.ChangeType(value, typeof(T), CultureInfo.InvariantCulture);
+        // 泛型参数 T 由调用方编译期给出，按 T 转换；Object 等宽类型原样返回
+        return ChangeType<T>(value);
     }
+
+    private static T ChangeType<T>(Object value) => (T)Convert.ChangeType(value, typeof(T), CultureInfo.InvariantCulture);
 
     /// <summary>获取布尔值</summary>
     /// <param name="ordinal">列序号</param>

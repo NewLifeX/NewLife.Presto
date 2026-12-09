@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 namespace NewLife.Presto;
@@ -218,6 +219,7 @@ internal static class PrestoMetaData
         return table;
     }
 
+    [UnconditionalSuppressMessage("Trimming", "IL2062", Justification = "参数 types 全部来自本类 CreateTable 调用点的固定基础类型，仅作值转换，不反射该类型成员")]
     private static DataTable ExecuteTable(DbCommand command, String[] names, Type[] types)
     {
         var table = CreateTable(names, types);
@@ -235,7 +237,8 @@ internal static class PrestoMetaData
         return table;
     }
 
-    private static Object GetCell(DbDataReader reader, Int32 ordinal, Type type)
+    [UnconditionalSuppressMessage("Trimming", "IL2062", Justification = "元数据表列类型均为当前程序集中的固定基础类型，仅作值转换，不反射该类型成员")]
+    private static Object GetCell(DbDataReader reader, Int32 ordinal, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.PublicProperties)] Type type)
     {
         if (reader.IsDBNull(ordinal)) return DBNull.Value;
 
