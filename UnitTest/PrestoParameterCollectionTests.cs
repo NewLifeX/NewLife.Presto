@@ -152,4 +152,29 @@ public class PrestoParameterCollectionTests
         var typed = new PrestoParameter { ParameterName = "@x", DbType = DbType.Int64 };
         Assert.Equal(DbType.Int64, typed.DbType);
     }
+
+    [Fact(DisplayName = "参数可空属性可读写")]
+    public void ParameterNullableMembers()
+    {
+        var parameter = new PrestoParameter("@id", 1)
+        {
+            IsNullable = true,
+            Size = 64,
+#if NETSTANDARD2_0_OR_GREATER || NETCOREAPP
+            Precision = 18,
+            Scale = 4,
+#endif
+            SourceColumnNullMapping = true,
+            SourceVersion = DataRowVersion.Original,
+        };
+
+        Assert.True(parameter.IsNullable);
+        Assert.Equal(64, parameter.Size);
+#if NETSTANDARD2_0_OR_GREATER || NETCOREAPP
+        Assert.Equal((Byte)18, parameter.Precision);
+        Assert.Equal((Byte)4, parameter.Scale);
+#endif
+        Assert.True(parameter.SourceColumnNullMapping);
+        Assert.Equal(DataRowVersion.Original, parameter.SourceVersion);
+    }
 }
