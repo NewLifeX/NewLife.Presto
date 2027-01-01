@@ -1,5 +1,27 @@
 # NewLife.Presto 版本更新记录
 
+## v1.0.2027.0101 (2027-01-01)
+
+### Bug 修复
+- **[fix] NativeAOT 下的泛型取值**：`GetFieldValue<T>` 改为按泛型参数直接转换，避免 net8+ 裁剪分析器无法识别列类型变量导致 NativeAOT 运行期失败；元数据取值补齐 `DynamicallyAccessedMembers` 标注并说明抑制理由，保持零 IL 告警。
+
+### 测试与质量
+- **AOT 冒烟覆盖读取链路**：新增假 HTTP 处理器驱动的解析、类型转换、各 `GetXxx` 取值与 `GetSchemaTable` 元数据场景，无需真实数据库即可离线运行；AotSmoke 开启程序集签名并由驱动授予 InternalsVisibleTo。
+- **参数成员覆盖**：补齐 `PrestoParameter` 的 `IsNullable`、`Size`、`Precision`、`Scale`、`SourceColumnNullMapping`、`SourceVersion` 测试，维持行覆盖率 100% 门禁。
+- **EF6 构建适配**：移除 EF6 工程内与 NewLife.Core 12.2.2027.101 本地化源生成器重复的 `ModuleInitializerAttribute` 手写垫片，net45/net461 恢复 0 警告 0 错误，词表注册由生成器静态构造完成。
+
+### 构建与兼容
+- **三包同版本发布**：驱动 `NewLife.Presto`、`NewLife.Presto.EntityFrameworkCore` 与 `NewLife.Presto.EntityFramework` 继续保持 1.0 小版本，公开 API 无破坏性变更。
+- **EF Core 依赖线更新**：net8.0 升至 8.0.34、net10.0 升至 10.0.16、net11.0 升至 11.0.1；net6.0 保持最新正式版 6.0.36。
+
+### 文档与协作
+- **文档同步**：同步多语言 README 与 NuGet 包说明，更新生态版图、架构设计中的 AOT 支持边界与功能清单测试基线。
+
+### 依赖更新
+- **NewLife.Core 12.2.2027.101**：由 `12.1.2026.1201` 升级为最新正式版；Microsoft.SourceLink.GitHub 11.0.101、Microsoft.EntityFrameworkCore.Relational 8.0.34/10.0.16/11.0.1（对应 net8.0/net10.0/net11.0）升级至最新正式版，Trino.Ado 2.0.1（性能测试）升级并同步显示标识；EntityFramework 6.5.2、Microsoft.EntityFrameworkCore.Relational 6.0.36（net6.0）、NewLife.UnitTest 1.2.2026.1201、Microsoft.NET.Test.Sdk 18.13.0、xunit 2.9.3、xunit.runner.visualstudio 4.0.2、coverlet.collector 10.1.1、NReco.PrestoAdo 1.1.0、Trino.Client.ADO/CSharp 1.0.11 已是最新正式版。
+
+---
+
 ## v1.0.2026.1201 (2026-12-01)
 
 ### 首个正式版本

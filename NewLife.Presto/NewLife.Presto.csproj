@@ -32,7 +32,7 @@
     <PackageIcon>leaf.png</PackageIcon>
     <RepositoryUrl>https://github.com/NewLifeX/NewLife.Presto</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageReleaseNotes>纯 C# 实现 Presto/Trino HTTP REST v1 协议，零第三方依赖；完整 ADO.NET 查询层，支持异步执行、@name 参数、DbBatch 与 DbDataSource；支持基础认证、JWT/Bearer 与 OAuth2 客户端凭据；33 种运行时语言与 11 种 README 语言；查询诊断 API 与 OpenTelemetry 链路追踪；短查询延迟降至 12.5 ms，百万行扫描 557 ms；NativeAOT 兼容，net8+ 零告警</PackageReleaseNotes>
+    <PackageReleaseNotes>修复 GetFieldValue&lt;T&gt; 在 NativeAOT 裁剪后可能因反射失败的问题，改为按泛型参数直接转换；元数据取值补齐裁剪安全标注，net8+ 保持零 IL 告警；NativeAOT 冒烟新增假 HTTP 处理器驱动的读取链路与 GetSchemaTable 场景，测试补齐 PrestoParameter 精度、小数位与源列版本等成员；三包继续同版本发布，公开 API 无破坏性变更；依赖升级：NewLife.Core 12.2.2027.101、Microsoft.SourceLink.GitHub 11.0.101</PackageReleaseNotes>
     <PackageTags>Presto;PrestoDB;Trino;ADO.NET;database;driver;client;HTTP;REST;XCode;ORM;async;MIT;high-performance;NativeAOT;$(AssemblyName)</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

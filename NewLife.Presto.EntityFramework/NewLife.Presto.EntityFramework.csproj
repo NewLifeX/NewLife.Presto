@@ -28,7 +28,7 @@
     <PackageIcon>leaf.png</PackageIcon>
     <RepositoryUrl>https://github.com/NewLifeX/NewLife.Presto</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageReleaseNotes>基于 NewLife.Presto 的 Entity Framework 6 提供程序，支持 net45/net461；面向 Presto/Trino 只读查询，写入、事务与迁移统一拒绝；支持投影、过滤、排序、分页、去重、连接、分组与联合</PackageReleaseNotes>
+    <PackageReleaseNotes>移除与 NewLife.Core 12.2.2027.101 本地化源生成器重复的模块初始化特性垫片，net45/net461 构建恢复 0 警告 0 错误；驱动依赖 NewLife.Core 12.2.2027.101，继承 GetFieldValue&lt;T&gt; 的 NativeAOT 修复；构建依赖 Microsoft.SourceLink.GitHub 升级至 11.0.101；Entity Framework 6.5.2 保持最新正式版，只读提供程序公开 API 无破坏性变更</PackageReleaseNotes>
     <PackageTags>NewLife;Presto;PrestoDB;Trino;EntityFramework;EF6;ADO.NET;database;driver;MIT;$(AssemblyName)</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

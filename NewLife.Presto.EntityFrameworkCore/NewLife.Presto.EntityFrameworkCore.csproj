@@ -33,7 +33,7 @@
     <PackageIcon>leaf.png</PackageIcon>
     <RepositoryUrl>https://github.com/NewLifeX/NewLife.Presto</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageReleaseNotes>基于 NewLife.Presto 的 Entity Framework Core 提供程序，支持 EF Core 6/8/10/11；面向 Presto/Trino 只读查询，写入、事务与迁移统一拒绝；生成双引号标识符且 OFFSET 位于 LIMIT 之前；13 种存储类型映射与字符串、数学、日期函数翻译</PackageReleaseNotes>
+    <PackageReleaseNotes>Microsoft.EntityFrameworkCore.Relational 升级至 8.0.34（net8.0）、10.0.16（net10.0）与 11.0.1（net11.0），net6.0 保持最新正式版 6.0.36；驱动依赖 NewLife.Core 12.2.2027.101，继承 GetFieldValue&lt;T&gt; 的 NativeAOT 修复与裁剪安全标注；构建依赖 Microsoft.SourceLink.GitHub 升级至 11.0.101；继续支持 EF Core 6/8/10/11 与 Presto/Trino 只读查询，公开 API 无破坏性变更</PackageReleaseNotes>
     <PackageTags>NewLife;Presto;PrestoDB;Trino;EntityFrameworkCore;EFCore;ADO.NET;database;driver;MIT;$(AssemblyName)</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
