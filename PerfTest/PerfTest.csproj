@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <PackageReference Include="NReco.PrestoAdo" Version="1.1.0" />
-    <PackageReference Include="Trino.Ado" Version="1.1.0" />
+    <PackageReference Include="Trino.Ado" Version="2.0.1" />
     <PackageReference Include="Trino.Client.ADO" Version="1.0.11" />
     <PackageReference Include="Trino.Client.CSharp" Version="1.0.11" />
   </ItemGroup>
