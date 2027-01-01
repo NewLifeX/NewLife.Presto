@@ -33,7 +33,7 @@ static List<RunnerDescriptor> BuildDescriptors(BenchmarkOptions options)
     [
         new RunnerDescriptor("NewLife.Presto 1.0", "ADO",
             () => new NewLifeRunner($"Host={options.Host};Port={options.Port};User={options.User};Catalog={options.Catalog};Schema={options.Schema};Protocol={protocol};MaxRetries=0")),
-        new RunnerDescriptor("Trino.Ado 1.1.0", "ADO",
+        new RunnerDescriptor("Trino.Ado 2.0.1", "ADO",
             () => new TrinoAdoRunner($"Host={options.Host};Port={options.Port};User={options.User};Catalog={options.Catalog};Schema={options.Schema};EnableSSL=false;ServerType={protocol}")),
         new RunnerDescriptor("Trino.Client.ADO 1.0.11", "ADO",
             () => new TrinoClientAdoRunner(options.Host, options.Port, options.Catalog, options.Schema, options.User, isPresto)),

@@ -7,7 +7,7 @@ namespace PerfTest.Runners;
 public sealed class TrinoAdoRunner(String connectionString) : DbRunnerBase
 {
     /// <summary>显示名称</summary>
-    public override String Name => "Trino.Ado 1.1.0";
+    public override String Name => "Trino.Ado 2.0.1";
 
     /// <summary>目标端点描述</summary>
     public override String Target => connectionString;
